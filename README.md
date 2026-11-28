@@ -34,7 +34,7 @@
 |---|---|
 | `index.html` | 首页 |
 | `zhuzuo/` | 著作目录 |
-| `renwu/` | 人物：每人一个子目录；`renwu/img/` 是影印截图，`renwu/dl/` 是资料包 |
+| `renwu/` | 人物：每人一个子目录；`renwu/img/` 是影印截图，资料包（zip）放在本仓库的 [Releases](https://github.com/liutianlin0121/yanshan-liu/releases/tag/ziliao) |
 | `wenzhang/` | 文章：目录页，每篇一个子目录 |
 | `search/` | 搜索页；`search/index.json` 是索引 |
 | `huaxu/` | 整理花絮 |
