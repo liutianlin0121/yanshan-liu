@@ -25,6 +25,11 @@ a{color:var(--red)}
 ul{padding-left:1.3em}li{margin:6px 0}
 .btn{display:inline-block;margin:8px 0;padding:8px 18px;border-radius:20px;background:var(--red);color:#fff;text-decoration:none;font-weight:600}
 .note{color:var(--ink3);font-size:14px;margin-top:36px;border-top:1px solid var(--line);padding-top:14px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px;margin:18px 0 0}
+.cards a{display:block;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;color:var(--ink);text-decoration:none}
+.cards a:hover{border-color:var(--red)}
+.cards b{display:block;font-family:var(--serif);font-size:17px;color:var(--red);margin-bottom:4px}
+.cards span{font-size:14px;color:var(--ink2);line-height:1.7}
 @media (max-width:600px){h1{font-size:25px}}
 </style>
 <style id="site-nav-css">
@@ -40,11 +45,12 @@ ul{padding-left:1.3em}li{margin:6px 0}
 .site-nav .sn-s{display:none}
 @media (max-width:420px){
   .site-nav .sn-in{padding:0 14px;gap:8px}
-  .site-nav .sn-links{gap:14px}
+  .site-nav .sn-links{gap:12px}
   .site-nav .sn-home{font-size:14px;letter-spacing:.06em}
   .site-nav .sn-links a{font-size:13.5px;letter-spacing:.02em}
 }
-@media (max-width:374px){.site-nav .sn-f{display:none}.site-nav .sn-s{display:inline}}
+@media (max-width:460px){.site-nav .sn-f{display:none}.site-nav .sn-s{display:inline}}
+@media (max-width:345px){.site-nav .sn-links{gap:9px}.site-nav .sn-links a{font-size:13px;letter-spacing:0}}
 @media print{.site-nav{display:none}}
 </style>
 <!--seo-->
@@ -55,7 +61,7 @@ ul{padding-left:1.3em}li{margin:6px 0}
 <body>
 <!--site-nav active="about" root="../"--><nav class="site-nav" aria-label="全站"><div class="sn-in">
   <a class="sn-home" href="../"><span class="sn-f">才元刘氏先世著作</span><span class="sn-s">才元刘氏</span></a>
-  <div class="sn-links"><a href="../zhuzuo/">著作</a><a href="../renwu/">人物</a><a href="../huaxu/">花絮</a><a href="../search/">搜索</a><a href="../#zhengli" aria-current="true">关于</a></div>
+  <div class="sn-links"><a href="../zhuzuo/">著作</a><a href="../wenzhang/">文章</a><a href="../renwu/">人物</a><a href="../huanji/">宦迹</a><a href="../search/">搜索</a><a href="../about/" aria-current="true">关于</a></div>
 </div></nav><!--/site-nav-->
 <main class="wrap">
 
