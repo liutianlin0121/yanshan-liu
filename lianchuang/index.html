@@ -280,11 +280,12 @@ const plain = t => t.replace(/[{}，。、：；！？「」『』《》〈〉�
 /* 注释词：每首（每篇）只标第一次出现；校记：在所在块里标出 */
 const terms = Object.keys(D.gloss).sort((a, b) => b.length - a.length);
 const used = new Set();
+let own = {};   // 本块另注：词 → 注；null = 这里不注
 const RX = terms.length ? new RegExp(terms.map(t => t.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("|"), "g") : null;
 const JX = [];   // [term, note]
 function mark(s, jiao){
   let e = esc(s);
-  if (RX) e = e.replace(RX, m => { if (used.has(m)) return m; used.add(m); return `<span class="g" tabindex="0" data-t="${esc(m)}">${m}</span>`; });
+  if (RX) e = e.replace(RX, m => { const o = own[m]; if (o === null || (used.has(m) && !o)) return m; used.add(m); return `<span class="g" tabindex="0" data-t="${esc(m)}"${o ? ` data-n="${esc(o)}"` : ""}>${m}</span>`; });
   for (const j of jiao || []){
     if (j._done) continue;
     const k = e.indexOf(esc(j.term));
@@ -296,7 +297,7 @@ function render(t, jiao){
   return t.split(/(\{[^{}]*\})/).map(x => x.startsWith("{") ? `<span class="zhu">${mark(x.slice(1, -1), jiao)}</span>` : mark(x, jiao)).join("");
 }
 function block(b){
-  const j = b.jiao || [];
+  const j = b.jiao || []; own = b.gl || {};
   if (b.type === "title") return `<h3 class="ptitle"${LI(b)}>${render(b.text, j)}</h3>`;
   if (b.type === "poem") return `<div class="poem"${LI(b)}>${b.text.split("\n").map(l => `<div>${render(l, j)}</div>`).join("")}</div>`;
   if (b.type === "sign") return `<p class="psign"${LI(b)}>${render(b.text, j)}</p>` + (b.bai ? `<p class="pbai">${esc(b.bai)}</p>` : "");
@@ -329,7 +330,7 @@ document.getElementById("cover").src = img(D.cover);
 const gl = document.getElementById("gl");
 document.getElementById("book").addEventListener("click", e => {
   const g = e.target.closest(".g"), j = e.target.closest(".jx"), pg = e.target.closest(".pg");
-  if (g){ gl.querySelector(".c").innerHTML = `<b>${esc(g.dataset.t)}</b>${esc(D.gloss[g.dataset.t] || "")}`; gl.hidden = false; return; }
+  if (g){ gl.querySelector(".c").innerHTML = `<b>${esc(g.dataset.t)}</b>${esc(g.dataset.n || D.gloss[g.dataset.t] || "")}`; gl.hidden = false; return; }
   if (j){ gl.querySelector(".c").innerHTML = `<b>校记</b>「${esc(j.textContent)}」：${esc(JX[+j.dataset.j])}`; gl.hidden = false; return; }
   if (pg) openZoom(pg.dataset.s);
 });
